@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RMN PRINTING T-SHIRTS - Profile</title>
+  <style>
+    :root {
+      --sidebar-w: 250px;
+      --topbar-h: 56px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      font-family: sans-serif;
+      color: white;
+      font-size: 18px;
+      line-height: 1.6;
+      background-image: url('snow.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: margin-right 0.3s ease;
+    }
+    h1 {
+      font-size: 40px;
+      margin: 20px 0 10px;
+      font-weight: bold;
+    }
+    h2 {
+      font-size: 26px;
+      margin: 10px 0 20px;
+      font-weight: bold;
+    }
+    .sidebar h2 {
+      font-size: 20px;
+    }
+    .sidebar a {
+      font-size: 18px;
+    }
+    ul li {
+      font-size: 18px;
+    }
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--topbar-h);
+      background: rgba(0,0,0,0.5);
+      padding: 8px 20px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      z-index: 1001;
+    }
+    .menu-btn {
+      background: white;
+      color: black;
+      border: none;
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: calc(-1 * var(--sidebar-w));
+      width: var(--sidebar-w);
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      padding: calc(var(--topbar-h) + 14px) 20px 20px;
+      box-shadow: -3px 0 5px rgba(0,0,0,0.5);
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+    .sidebar h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #cfcfcf;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 8px;
+    }
+    .sidebar ul { list-style: none; padding: 10px 0 0; }
+    .sidebar li { margin: 10px 0; }
+    .sidebar a { color: white; text-decoration: none; }
+    .sidebar a.active { text-decoration: underline; text-underline-offset: 4px; }
+    body.sidebar-open { margin-right: var(--sidebar-w); }
+    body.sidebar-open .sidebar { right: 0; }
+    .profile-header {
+      text-align: center;
+      padding: 80px 20px 20px;
+    }
+    .circle-image {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid white;
+    }
+    h2 u { text-decoration: none; border-bottom: 2px solid white; }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 20px;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .left-column, .right-column {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 15px;
+      flex: 1 1 45%;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @media (max-width: 768px) {
+      :root { --topbar-h: 48px; --sidebar-w: 220px; }
+      .sidebar { padding: calc(var(--topbar-h) + 12px) 16px 18px; }
+      .container { flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+  </div>
+  <div class="sidebar" aria-hidden="true">
+    <h2>Information</h2>
+    <ul>
+      <li><a href="https://www.facebook.com/profile.php?id=61578575872648" target="_blank">This is our Facebook</a></li>
+    </ul>
+  </div>
+  <div class="profile-header">
+    <img src="rmn.jpg" alt="Circular Image" class="circle-image">
+    <h1>RMN AQUINO</h1>
+    <h2><u>PRINTING T-SHIRTS</u></h2>
+  </div>
+  <div class="container">
+    <div class="left-column">
+      <div>
+        <h2>Personal Information</h2>
+        <ul>
+          <li><b>Gmail:</b> <a href="mailto:rmnaquino796@gmail.com">rmnaquino796@gmail.com</a></li>
+          <li><b>Contact:</b> 09458272564</li>
+          <li><b>ADDRESS:</b> Azucena Street, Davao City</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    function toggleSidebar() {
+      document.body.classList.toggle('sidebar-open');
+      const sidebar = document.querySelector('.sidebar');
+      const isHidden = sidebar.getAttribute('aria-hidden') === 'true';
+      sidebar.setAttribute('aria-hidden', String(!isHidden));
+    }
+    document.addEventListener('click', function(e) {
+      const sidebar = document.querySelector('.sidebar');
+      const btn = document.querySelector('.menu-btn');
+      if (document.body.classList.contains('sidebar-open') && !sidebar.contains(e.target) && !btn.contains(e.target)) {
+        document.body.classList.remove('sidebar-open');
+        sidebar.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
+
